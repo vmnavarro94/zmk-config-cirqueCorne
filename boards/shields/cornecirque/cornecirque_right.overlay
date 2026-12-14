@@ -5,6 +5,7 @@
  */
 
 #include "cornecirque.dtsi"
+#include <input/processors.dtsi>
 
 &default_transform {
     col-offset = <6>;
@@ -33,7 +34,7 @@
         reg = <0x2a>;
         status = "okay";
         dr-gpios = <&pro_micro 1 (GPIO_ACTIVE_HIGH)>;
-        sensitivity = "2x";
+        sensitivity = "1x"; // 1x = lowest ADC attenuation = most sensitive touch
         sleep;
         //no-taps;
         y-invert;
@@ -42,11 +43,14 @@
     };
 };
 
+// Pointer speed: multiply X/Y movement by 2 (scaler args: multiplier divisor)
 &glidepoint_listener {
     status = "okay";
     device = <&glidepoint_right>;
+    input-processors = <&zip_xy_scaler 2 1>;
 };
 
 &glidepoint_split_listener {
     status = "okay";
+    input-processors = <&zip_xy_scaler 2 1>;
 };
