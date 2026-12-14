@@ -23,5 +23,7 @@ include:
     shield: cornecirque_left
   - board: nice_nano_v2
     shield: cornecirque_right
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
   - board: nice_nano_v2
     shield: settings_reset
