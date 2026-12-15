@@ -63,7 +63,7 @@ PRECISION (hold PREC)  one third pointer speed (x1)
 
 - Pointer speed x3 (`zip_xy_scaler 3 1`).
 - Tap = left click, secondary tap (corner) = right click.
-- The mouse layer turns on when the trackpad is touched and turns off 700 ms after the last movement or when another key is pressed.
+- The mouse layer turns on when the trackpad is touched and turns off 400 ms after the last movement or when another key is pressed.
 - It only activates if no key was pressed in the last 300 ms, to avoid palm touches while typing.
 - The left home row keys (A to G) do not turn the mouse layer off, so double click and drag work.
 

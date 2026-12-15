@@ -48,7 +48,7 @@
 #define SCROLL_LAYER 5
 #define PRECISION_LAYER 6
 
-// Auto mouse layer: touching the trackpad enables MOUSE_LAYER for 700 ms after the last movement.
+// Auto mouse layer: touching the trackpad enables MOUSE_LAYER for 400 ms after the last movement.
 &zip_temp_layer {
     // Ignore trackpad touches right after typing (avoids palm activations).
     require-prior-idle-ms = <300>;
@@ -61,7 +61,7 @@
     status = "okay";
     device = <&glidepoint_right>;
     // Pointer speed x3 (scaler args: multiplier divisor), then auto mouse layer.
-    input-processors = <&zip_xy_scaler 3 1>, <&zip_temp_layer MOUSE_LAYER 700>;
+    input-processors = <&zip_xy_scaler 3 1>, <&zip_temp_layer MOUSE_LAYER 400>;
 
     // While SCROLL_LAYER is held: finger movement scrolls instead of moving the cursor.
     scroller {
