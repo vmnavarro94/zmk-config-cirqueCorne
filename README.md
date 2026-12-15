@@ -10,7 +10,7 @@ Based on [Daniis99/zmk-config-cirqueCorne](https://github.com/Daniis99/zmk-confi
 |------|---------|
 | Controllers | nice!nano v2 (right half is central) |
 | Trackpad | Cirque Pinnacle on the right half ([petejohanson/cirque-input-module](https://github.com/petejohanson/cirque-input-module)) |
-| Displays | SSD1306 OLED 128x32 on both halves |
+| Display | SSD1306 OLED 128x32 on the left half only (the trackpad sits in its place on the right) |
 | Firmware | ZMK v0.3, ZMK Studio enabled on the right half |
 
 ## Layout
@@ -49,7 +49,7 @@ MOUSE (auto-enabled when the trackpad is touched)
                   |     |     |     |   |     |     |     |
 
 SCROLL (hold SCRL)     trackpad movement scrolls
-PRECISION (hold PREC)  half pointer speed
+PRECISION (hold PREC)  one third pointer speed (x1)
 ```
 
 | Key | Action |
@@ -61,7 +61,7 @@ PRECISION (hold PREC)  half pointer speed
 
 ## Trackpad
 
-- Pointer speed x2 (`zip_xy_scaler 2 1`).
+- Pointer speed x3 (`zip_xy_scaler 3 1`).
 - Tap = left click, secondary tap (corner) = right click.
 - The mouse layer turns on when the trackpad is touched and turns off 700 ms after the last movement or when another key is pressed.
 - It only activates if no key was pressed in the last 300 ms, to avoid palm touches while typing.
@@ -69,10 +69,10 @@ PRECISION (hold PREC)  half pointer speed
 
 Tuning lives in `boards/shields/cornecirque/cornecirque_right.overlay`.
 
-## Displays
+## Display
 
 - Left: static 32x32 Cosmere symbol (`boards/shields/cornecirque/cosmere_screen.c`).
-- Right: ZMK built-in status screen.
+- Right: no display. `CONFIG_ZMK_DISPLAY` must stay off there: driving a missing OLED on the shared I2C bus breaks the trackpad.
 
 ## Build and flash
 
