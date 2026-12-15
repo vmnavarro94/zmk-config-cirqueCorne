@@ -7,6 +7,7 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/pointing.h>
 
 /*
  * Layout legend:
@@ -78,6 +79,45 @@
 &bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3        &bt BT_SEL 4  &trans      &kp N4  &kp N5  &kp N6  &kp KP_MINUS   &kp KP_PLUS
 &trans      &trans          &trans        &trans        &trans              &trans        &kp KP_DOT  &kp N1  &kp N2  &kp N3  &kp KP_DIVIDE  &kp KP_ASTERISK
                                           &kp LGUI      &trans              &kp SPACE     &kp RET     &trans  &kp RALT
+            >;
+        };
+
+        mouse_layer {
+            display-name = "Mouse";
+            // Enabled automatically when the trackpad is touched (see cornecirque_right.overlay).
+            // -----------------------------------------------------------------------------------------
+            // |      |     |     |     |     |     |   |     |     |     |     |     |      |
+            // |      | SCRL| RCLK| MCLK| LCLK| PREC|   |     |     |     |     |     |      |
+            // |      |     |     |     |     |     |   |     |     |     |     |     |      |
+            //                    |     |     |     |   |     |     |     |
+            // SCRL: hold to scroll with the trackpad. PREC: hold for half pointer speed.
+            bindings = <
+&trans  &trans  &trans     &trans     &trans     &trans       &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &mo 5   &mkp RCLK  &mkp MCLK  &mkp LCLK  &mo 6        &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans     &trans     &trans     &trans       &trans  &trans  &trans  &trans  &trans  &trans
+                           &trans     &trans     &trans       &trans  &trans  &trans
+            >;
+        };
+
+        scroll_layer {
+            display-name = "Scroll";
+            // Held from the mouse layer: trackpad movement becomes scrolling. All keys pass through.
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans       &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans       &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans       &trans  &trans  &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans       &trans  &trans  &trans
+            >;
+        };
+
+        precision_layer {
+            display-name = "Precision";
+            // Held from the mouse layer: half pointer speed. All keys pass through.
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans       &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans       &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans       &trans  &trans  &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans       &trans  &trans  &trans
             >;
         };
     };

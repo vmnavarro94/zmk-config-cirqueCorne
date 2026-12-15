@@ -43,11 +43,39 @@
     };
 };
 
-// Pointer speed: multiply X/Y movement by 2 (scaler args: multiplier divisor)
+// Layer indexes must match cornecirque.keymap
+#define MOUSE_LAYER 4
+#define SCROLL_LAYER 5
+#define PRECISION_LAYER 6
+
+// Auto mouse layer: touching the trackpad enables MOUSE_LAYER for 700 ms after the last movement.
+&zip_temp_layer {
+    // Ignore trackpad touches right after typing (avoids palm activations).
+    require-prior-idle-ms = <300>;
+    // Left home row (A S D F G): pressing these keeps the mouse layer active,
+    // so double click and drag work.
+    excluded-positions = <13 14 15 16 17>;
+};
+
 &glidepoint_listener {
     status = "okay";
     device = <&glidepoint_right>;
-    input-processors = <&zip_xy_scaler 2 1>;
+    // Pointer speed x2 (scaler args: multiplier divisor), then auto mouse layer.
+    input-processors = <&zip_xy_scaler 2 1>, <&zip_temp_layer MOUSE_LAYER 700>;
+
+    // While SCROLL_LAYER is held: finger movement scrolls instead of moving the cursor.
+    scroller {
+        layers = <SCROLL_LAYER>;
+        input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 1 6>;
+        process-next; // still run the base processors (keeps the mouse layer alive)
+    };
+
+    // While PRECISION_LAYER is held: half speed (combined with base x2 = x1).
+    precision {
+        layers = <PRECISION_LAYER>;
+        input-processors = <&zip_xy_scaler 1 2>;
+        process-next;
+    };
 };
 
 &glidepoint_split_listener {
